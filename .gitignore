@@ -33,3 +33,4 @@ coverage/
 # Temporary
 tmp/
 .tmp/
+__pycache__/
