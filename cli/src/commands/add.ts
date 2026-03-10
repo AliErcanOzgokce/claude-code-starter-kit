@@ -2,7 +2,7 @@
  * cckit add <type> <name> — Add a component to the current project.
  */
 
-import { existsSync, mkdirSync, copyFileSync, chmodSync, readdirSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, copyFileSync, chmodSync, readdirSync, statSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import { getKitRoot } from "../lib/config.js";
@@ -137,7 +137,8 @@ export async function runAdd(args: string[], flags: Flags): Promise<void> {
     }
     const dest = join(process.cwd(), ".mcp.json");
     r.log(`To add this MCP server, merge the config into your .mcp.json or run:`);
-    r.log(`  claude mcp add-json <name> '${JSON.stringify(JSON.parse(require("fs").readFileSync(mcpSource, "utf-8")))}'`);
+    const mcpContent = readFileSync(mcpSource, "utf-8");
+    r.log(`  claude mcp add-json <name> '${mcpContent.trim()}'`);
     return;
   }
 
