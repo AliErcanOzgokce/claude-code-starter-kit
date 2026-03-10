@@ -1,0 +1,32 @@
+{
+  "name": "cckit",
+  "version": "1.0.0",
+  "description": "Claude Code Starter Kit — CLI tool for scaffolding Claude Code configurations",
+  "type": "module",
+  "bin": {
+    "cckit": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "lint": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "ai",
+    "cli",
+    "starter-kit"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/node": "^20.0.0",
+    "tsx": "^4.7.0"
+  }
+}
